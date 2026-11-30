@@ -1862,7 +1862,7 @@ function applyT(){
   loadTotalStats();
 }
 
-var GUESTS_SINCE_MS = 1795756848517;
+var GUESTS_SINCE_MS = 1796020591412;
 function loadTotalStats(){
   DB.collection("workers").get().then(function(snap){
     set("sl-wnum", snap.size);
@@ -3412,7 +3412,7 @@ document.addEventListener("DOMContentLoaded",function(){
 <script>
 /* shops-module:begin */
 /* ==========================================================
-   shops.js (v7) — المحلات المتخصصة وربطها الذكي بالحرفيين
+   shops.js (v8) — المحلات المتخصصة وربطها الذكي بالحرفيين
    تُدمج هذه الوحدة تلقائياً داخل index.html بواسطة أداة الدمج.
    ========================================================== */
 (function () {
@@ -3479,6 +3479,11 @@ document.addEventListener("DOMContentLoaded",function(){
       promo_quota: "المتبقي لك هذا الأسبوع: {n} من 3", promo_err_photo: "أضف صورة واحدة على الأقل", promo_err_text: "اكتب وصفاً في سطر واحد",
       promo_err_cat: "صنف محلك غير مرتبط بحرف محددة؛ عدّل صنف المحل ثم أعد المحاولة", promo_err_limit: "بلغت الحد الأقصى: 3 إشعارات خلال 7 أيام",
       promo_ok: "✅ تم إرسال الإشعار إلى الحرفيين المعنيين", promo_max: "الحد الأقصى 3 صور",
+      shop_msg: "💬 مراسلة", shop_report: "🚨 تبليغ", owner_inbox: "💬 رسائل محلي", msgs_title: "💬 رسائل محلي",
+      msgs_empty: "لا توجد رسائل بعد", msgs_empty_s: "ستظهر هنا رسائل الزبائن والحرفيين",
+      susp_title: "المحل موقوف", susp_msg: "تم إيقاف هذا المحل مؤقتاً (5 أيام) بسبب بلاغات.", warn_prefix: "⚠️ تنبيه إداري:",
+      report_ok: "🚨 تم إرسال البلاغ", report_dup: "سبق أن بلّغت عن هذا المحل اليوم", visitor: "زائر",
+      promo_err_susp: "محلك موقوف مؤقتاً ولا يمكنك إرسال إشعارات",
       saved: "✅ تم الحفظ", toggle_open: "🔓 فتح المحل الآن", toggle_close: "🔒 غلق المحل الآن",
       del_admin: "🗑️ حذف المحل (Admin)", del_confirm: "حذف هذا المحل نهائياً؟"
     },
@@ -3519,6 +3524,11 @@ document.addEventListener("DOMContentLoaded",function(){
       promo_quota: "Il vous reste cette semaine : {n} sur 3", promo_err_photo: "Ajoutez au moins une photo", promo_err_text: "Écrivez une description en une ligne",
       promo_err_cat: "La catégorie de votre magasin n'est liée à aucun métier ; modifiez-la puis réessayez", promo_err_limit: "Limite atteinte : 3 promotions sur 7 jours",
       promo_ok: "✅ Promotion envoyée aux artisans concernés", promo_max: "3 photos maximum",
+      shop_msg: "💬 Message", shop_report: "🚨 Signaler", owner_inbox: "💬 Messages de mon magasin", msgs_title: "💬 Messages du magasin",
+      msgs_empty: "Aucun message pour le moment", msgs_empty_s: "Les messages des clients et artisans apparaîtront ici",
+      susp_title: "Magasin suspendu", susp_msg: "Ce magasin est suspendu temporairement (5 jours) suite à des signalements.", warn_prefix: "⚠️ Avertissement :",
+      report_ok: "🚨 Signalement envoyé", report_dup: "Vous avez déjà signalé ce magasin aujourd'hui", visitor: "Visiteur",
+      promo_err_susp: "Votre magasin est suspendu : envoi de promotions impossible",
       saved: "✅ Enregistré", toggle_open: "🔓 Ouvrir le magasin", toggle_close: "🔒 Fermer le magasin",
       del_admin: "🗑️ Supprimer (Admin)", del_confirm: "Supprimer définitivement ce magasin ?"
     },
@@ -3559,6 +3569,11 @@ document.addEventListener("DOMContentLoaded",function(){
       promo_quota: "Left this week: {n} of 3", promo_err_photo: "Add at least one photo", promo_err_text: "Write a one-line description",
       promo_err_cat: "Your shop category is not linked to any trade; edit it and retry", promo_err_limit: "Limit reached: 3 promotions per 7 days",
       promo_ok: "✅ Promotion sent to the relevant craftsmen", promo_max: "Maximum 3 photos",
+      shop_msg: "💬 Message", shop_report: "🚨 Report", owner_inbox: "💬 My shop messages", msgs_title: "💬 Shop messages",
+      msgs_empty: "No messages yet", msgs_empty_s: "Messages from customers and craftsmen will appear here",
+      susp_title: "Shop suspended", susp_msg: "This shop is temporarily suspended (5 days) after reports.", warn_prefix: "⚠️ Warning:",
+      report_ok: "🚨 Report sent", report_dup: "You already reported this shop today", visitor: "Visitor",
+      promo_err_susp: "Your shop is suspended: you cannot send promotions",
       saved: "✅ Saved", toggle_open: "🔓 Open the shop now", toggle_close: "🔒 Close the shop now",
       del_admin: "🗑️ Delete shop (Admin)", del_confirm: "Delete this shop permanently?"
     }
@@ -3570,7 +3585,7 @@ document.addEventListener("DOMContentLoaded",function(){
   var shType = "worker", homeStat = false;
 
   var LABELS = [
-    ["shx-title", "title"], ["shx-sub", "sub_shops"], ["shx-l-cats", "stat_cats"], ["shx-l-shops", "stat_shops"],
+    ["shx-title", "title"], ["shx-mt", "msgs_title"], ["shx-sub", "sub_shops"], ["shx-l-cats", "stat_cats"], ["shx-l-shops", "stat_shops"],
     ["shx-all", "all_cats"], ["shx-login-go", "login_btn"],
     ["shx-type-q", "type_q"], ["shx-type-w-t", "type_w"], ["shx-type-w-d", "type_w_d"],
     ["shx-type-s-t", "type_s"], ["shx-type-s-d", "type_s_d"],
@@ -3682,7 +3697,11 @@ document.addEventListener("DOMContentLoaded",function(){
 
     '<div id="s-shop" class="screen"><div class="lb-bar"></div>' +
     '<div class="hdr" style="' + GREEN + '"><button class="back" id="shx-bk3"></button><div class="hdr-t" id="shx-dt"></div></div>' +
-    '<div class="scroll" id="shx-det"></div></div>';
+    '<div class="scroll" id="shx-det"></div></div>' +
+
+    '<div id="s-shopmsgs" class="screen"><div class="lb-bar"></div>' +
+    '<div class="hdr" style="' + GREEN + '"><button class="back" id="shx-bk4"></button><div class="hdr-t" id="shx-mt"></div><button class="back" id="shx-mrf">🔄</button></div>' +
+    '<div class="scroll" id="shx-mlist"></div></div>';
 
   /* خانة اختيار نوع الحساب داخل صفحة التسجيل الأصلية */
   var TYPEBOX =
@@ -3833,7 +3852,8 @@ document.addEventListener("DOMContentLoaded",function(){
 
   function refreshOwnerUI() {
     var rg = $s("shx-reg"), lg = $s("shx-login-go"), lr = $s("shx-lreg");
-    if (rg) rg.textContent = myShop ? st("manage_short") : st("reg_short");
+    var un = ownerUnread();
+    if (rg) rg.textContent = (myShop ? st("manage_short") : st("reg_short")) + (myShop && un ? " 🔴" + un : "");
     if (lr) lr.textContent = myShop ? st("manage_btn") : st("reg_btn");
     if (lg) lg.style.display = myShop ? "none" : "inline-block";
   }
@@ -3846,7 +3866,7 @@ document.addEventListener("DOMContentLoaded",function(){
     var hb = $s("shx-home-btn"); if (hb) hb.textContent = st("title");
     var q = $s("shx-q"); if (q) q.placeholder = st("search_cat");
     var lq = $s("shx-lq"); if (lq) lq.placeholder = st("search_ph");
-    ["shx-bk1", "shx-bk2", "shx-bk3"].forEach(function (id) {
+    ["shx-bk1", "shx-bk2", "shx-bk3", "shx-bk4"].forEach(function (id) {
       var b = $s(id);
       if (b && typeof window.t === "function") b.textContent = window.t("bk");
     });
@@ -3885,7 +3905,7 @@ document.addEventListener("DOMContentLoaded",function(){
     if (!grid) return;
     var q = norm($s("shx-q") ? $s("shx-q").value : "");
     var counts = {};
-    shAll.forEach(function (s) { counts[s.cat] = (counts[s.cat] || 0) + 1; });
+    shAll.forEach(function (s) { if (!shopVisible(s)) return; counts[s.cat] = (counts[s.cat] || 0) + 1; });
     var list = SH_CATS.filter(function (c) {
       return !q || norm(c.ar).indexOf(q) > -1 || norm(c.fr).indexOf(q) > -1 || norm(c.en).indexOf(q) > -1;
     });
@@ -3968,6 +3988,7 @@ document.addEventListener("DOMContentLoaded",function(){
       return !!(loc && loc.city && nearArea({ country: loc.country, city: loc.city, commune: loc.commune, text: "" }, s));
     };
     var list = shAll.filter(function (s) {
+      if (!shopVisible(s)) return false;
       if (shCat && s.cat !== shCat) return false;
       if (allowed && allowed.indexOf(s.cat) === -1) return false;
       if (!q) return true;
@@ -4020,6 +4041,10 @@ document.addEventListener("DOMContentLoaded",function(){
     var owner = !!(myShop && myShop.id === s.id);
     var admin = typeof window.isAdminUser === "function" && window.isAdminUser();
     el.innerHTML = "";
+    if (isSuspendedShop(s) && !owner && !admin) {
+      el.innerHTML = '<div class="ssc"><div class="si">⛔</div><div class="st2">' + H(st("susp_title")) + '</div><div class="ss2">' + H(st("susp_msg")) + "</div></div>";
+      return;
+    }
 
     var dc = document.createElement("div");
     dc.className = "dc";
@@ -4033,6 +4058,9 @@ document.addEventListener("DOMContentLoaded",function(){
       (s.hours ? infoRow("🕘", st("hours"), s.hours) : "") +
       (s.bio ? '<div class="bio-box"><div class="bio-title">📝 ' + H(st("about")) + "</div>" + H(s.bio) + "</div>" : "");
 
+    if (owner && s.lastWarning) {
+      dc.innerHTML = '<div style="background:#FFF3E0;border:1px solid #FFE082;border-radius:10px;padding:10px;margin-bottom:10px;font-size:12px;color:#E65100">' + H(st("warn_prefix")) + " " + H(s.lastWarning) + "</div>" + dc.innerHTML;
+    }
     var pi = dc.querySelector(".dav img");
     if (pi && typeof window.bindZoomImage === "function") window.bindZoomImage(pi, [s.photoURL], 0);
 
@@ -4040,6 +4068,23 @@ document.addEventListener("DOMContentLoaded",function(){
     call.className = "btn-g"; call.textContent = st("call");
     call.onclick = function () { window.open("tel:" + (s.phone || "")); };
     dc.appendChild(call);
+
+    if (!owner) {
+      var mb = document.createElement("button");
+      mb.className = "btn-b"; mb.textContent = st("shop_msg");
+      mb.onclick = function () { openShopChat(s); };
+      dc.appendChild(mb);
+      var rpb = document.createElement("button");
+      rpb.className = "btn-r"; rpb.textContent = st("shop_report");
+      rpb.onclick = function () { openShopReport(s); };
+      dc.appendChild(rpb);
+    } else {
+      var ib = document.createElement("button");
+      ib.className = "btn-b";
+      ib.textContent = st("owner_inbox") + (ownerUnread() ? " 🔴" + ownerUnread() : "");
+      ib.onclick = openOwnerInbox;
+      dc.appendChild(ib);
+    }
 
     if (owner) {
       var tg = document.createElement("button");
@@ -4097,6 +4142,171 @@ document.addEventListener("DOMContentLoaded",function(){
     rb.textContent = myShop ? st("manage_btn") : st("reg_btn");
     rb.onclick = openShopRegister;
     el.appendChild(rb);
+  }
+
+  /* ---------- الرسائل والتبليغ للمحلات ---------- */
+  var shCtx = null, shThreads = [], shReportId = "";
+
+  function isSuspendedShop(s) {
+    var u = s && s.suspUntil;
+    return (u ? (u.toMillis ? u.toMillis() : Number(u)) : 0) > Date.now();
+  }
+  function shopVisible(s) {
+    var admin = typeof window.isAdminUser === "function" && window.isAdminUser();
+    return !isSuspendedShop(s) || admin || !!(myShop && myShop.id === s.id);
+  }
+  function shSeenMap() { try { return JSON.parse(localStorage.getItem("craftison_shop_seen") || "{}"); } catch (e) { return {}; } }
+  function shSetSeen(chatId, v) { var m = shSeenMap(); m[chatId] = v; try { localStorage.setItem("craftison_shop_seen", JSON.stringify(m)); } catch (e) {} }
+  function ownerUnread() {
+    if (!myShop) return 0;
+    var seen = shSeenMap();
+    return shThreads.filter(function (t) { return t.lastFrom !== t.shopId && (t.lastMs || 0) > (seen[t.chatId] || 0); }).length;
+  }
+
+  /* سياق المحادثة الحالية إن كانت متعلقة بمحل (يُعرف من معرّف المحادثة) */
+  function chatCtx() {
+    return shCtx && window.chatId && String(window.chatId).indexOf(shCtx.shopId) > -1 ? shCtx : null;
+  }
+
+  function openShopChat(s) {
+    shCtx = { role: "client", shopId: s.id, shopName: s.name || "" };
+    if (typeof window.openChat === "function") window.openChat(s.id, s.name || "");
+    window.chatWorkerId = null;
+  }
+
+  function writeThreadMeta(ctx, text, fromId, clientId, clientName, isGuest) {
+    var id = String(window.chatId);
+    window.DB.collection("shopThreads").doc(id).set({
+      chatId: id, shopId: ctx.shopId, shopName: ctx.shopName, clientId: clientId, clientName: clientName || "",
+      isGuest: !!isGuest, lastText: String(text).slice(0, 120), lastMs: Date.now(), lastFrom: fromId
+    }, { merge: true }).catch(function () {});
+  }
+
+  function refreshShop(id) {
+    window.DB.collection("shops").doc(id).get().then(function (snap) {
+      if (!snap.exists) return;
+      var d = Object.assign({ id: snap.id }, snap.data());
+      shAll = shAll.map(function (x) { return x.id === id ? d : x; });
+      if (shCur && shCur.id === id) { shCur = d; if (onScreen("shop")) renderShop(); }
+    }).catch(function () {});
+  }
+
+  function openShopReport(s) {
+    var last = parseInt(localStorage.getItem("craftison_shop_rep_" + s.id) || "0", 10) || 0;
+    if (Date.now() - last < 86400000) { window.showToast(st("report_dup")); return; }
+    shReportId = s.id;
+    if (typeof window.confRep === "function") window.confRep(s.id);
+  }
+
+  function submitShopReport(sid) {
+    var radios = document.getElementsByName("rep_reason"), key = "q1";
+    for (var i = 0; i < radios.length; i++) { if (radios[i].checked) { key = radios[i].value; break; } }
+    var reason = (typeof window.t === "function" ? window.t("rep_" + key) : "") || "";
+    window.closeReportModal();
+    try { localStorage.setItem("craftison_shop_rep_" + sid, String(Date.now())); } catch (e) {}
+    var ref = window.DB.collection("shops").doc(sid);
+    ref.get().then(function (snap) {
+      if (!snap.exists) return;
+      var reports = (snap.data().reports || 0) + 1;
+      var upd = { reports: reports, lastWarning: (window.lang === "ar" ? "تنبيه بسبب شكوى: " : "Avertissement (Signalement) : ") + reason };
+      if (reports >= 3) { var dt = new Date(); dt.setDate(dt.getDate() + 5); upd.suspUntil = dt; }
+      return ref.update(upd);
+    }).then(function () {
+      window.showToast(st("report_ok"));
+      refreshShop(sid);
+    }).catch(function (e) { window.showToast("Error: " + (e && e.message ? e.message : "")); });
+  }
+
+  /* ---- صندوق رسائل صاحب المحل ---- */
+  function loadOwnerThreads() {
+    if (!myShop) { shThreads = []; return Promise.resolve(); }
+    return window.DB.collection("shopThreads").where("shopId", "==", myShop.id).get().then(function (snap) {
+      shThreads = [];
+      snap.forEach(function (d) { shThreads.push(Object.assign({ id: d.id }, d.data())); });
+      shThreads.sort(function (a, b) { return (b.lastMs || 0) - (a.lastMs || 0); });
+    }).catch(function () {});
+  }
+
+  function renderOwnerThreads() {
+    var box = $s("shx-mlist");
+    if (!box) return;
+    var seen = shSeenMap();
+    box.innerHTML = "";
+    if (!shThreads.length) {
+      box.innerHTML = '<div class="empty"><div class="ei">💬</div><div class="et">' + H(st("msgs_empty")) + '</div><div class="es">' + H(st("msgs_empty_s")) + "</div></div>";
+      return;
+    }
+    shThreads.forEach(function (t) {
+      var unread = t.lastFrom !== t.shopId && (t.lastMs || 0) > (seen[t.chatId] || 0);
+      var d = document.createElement("div");
+      d.className = "shx-card";
+      d.innerHTML = '<div class="shx-av" style="font-size:20px">' + (t.isGuest ? "👤" : "💬") + "</div>" +
+        '<div style="flex:1;min-width:0"><div class="shx-n">' + H(t.clientName || st("visitor")) + (unread ? ' <span class="shx-b shx-off">●</span>' : "") + "</div>" +
+        '<div class="shx-s">' + H(t.lastText) + "</div>" +
+        '<div class="shx-s">' + H(t.lastMs ? new Date(t.lastMs).toLocaleString([], { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : "") + "</div></div>" +
+        '<div style="font-size:20px;color:#CCC">›</div>';
+      d.onclick = function () { openOwnerThread(t); };
+      box.appendChild(d);
+    });
+  }
+
+  function openOwnerInbox() {
+    if (!myShop) return;
+    window.go("shopmsgs");
+    renderOwnerThreads();
+    loadOwnerThreads().then(function () { renderOwnerThreads(); refreshOwnerUI(); });
+  }
+
+  function openOwnerThread(t) {
+    if (!myShop || !window.currentUser) return;
+    shCtx = { role: "owner", shopId: myShop.id, shopName: myShop.name || "", clientId: t.clientId, clientName: t.clientName || "" };
+    shSetSeen(t.chatId, t.lastMs || Date.now());
+    refreshOwnerUI();
+    window.chatWorkerId = null;
+    window.startChat(t.clientId, t.clientName || st("visitor"), window.currentUser.uid, false);
+  }
+
+  /* ---- التفاف على دوال الدردشة والتبليغ الأصلية (تبقى كما هي لغير المحلات) ---- */
+  function wrapComm() {
+    var origSend = window.sendMsg;
+    if (typeof origSend === "function") {
+      window.sendMsg = function () {
+        var ctx = chatCtx();
+        if (!ctx) return origSend();
+        var inp = $s("chat-in"), text = inp ? String(inp.value || "").trim() : "";
+        if (!text || !window.chatId) return;
+        inp.value = "";
+        var u = window.currentUser;
+        var owner = ctx.role === "owner" && u && u.uid === ctx.shopId;
+        var senderId = u ? u.uid : window.GUEST_ID;
+        var senderName = owner ? ctx.shopName : (u ? (u.displayName || u.email || "Artisan") : (typeof window.t === "function" ? window.t("guest") : ""));
+        window.DB.collection("chats").doc(window.chatId).collection("messages").add({
+          text: text, senderId: senderId, senderName: senderName, isGuest: !u,
+          createdAt: window.firebase.firestore.FieldValue.serverTimestamp()
+        });
+        writeThreadMeta(ctx, text, senderId, owner ? ctx.clientId : senderId, owner ? ctx.clientName : senderName, !u);
+      };
+    }
+    var origRep = window.chatReport;
+    if (typeof origRep === "function") {
+      window.chatReport = function () {
+        var ctx = chatCtx();
+        if (ctx && ctx.role === "client") { openShopReport({ id: ctx.shopId, name: ctx.shopName }); return; }
+        return origRep();
+      };
+    }
+    var origClose = window.closeReportModal;
+    if (typeof origClose === "function") {
+      window.closeReportModal = function () { shReportId = ""; return origClose(); };
+    }
+    var origSubmit = window.submitReportAction;
+    if (typeof origSubmit === "function") {
+      window.submitReportAction = function () {
+        var sid = shReportId;
+        if (!sid || window.reportingWorkerId !== sid) { shReportId = ""; return origSubmit(); }
+        submitShopReport(sid);
+      };
+    }
   }
 
   /* ---------- الإشعارات الترويجية للحرفيين (من صاحب المحل) ---------- */
@@ -4166,6 +4376,7 @@ document.addEventListener("DOMContentLoaded",function(){
       var text = String(inp.value || "").replace(/[\r\n]+/g, " ").trim();
       if (!promoFiles.length) { perr(st("promo_err_photo")); return; }
       if (!text) { perr(st("promo_err_text")); return; }
+      if (isSuspendedShop(s)) { perr(st("promo_err_susp")); return; }
       var cat = catById(s.cat), crafts = cat ? cat.k.slice() : [];
       if (!crafts.length) { perr(st("promo_err_cat")); return; }
       send.disabled = true; send.textContent = st("sending"); perr("");
@@ -4270,7 +4481,7 @@ document.addEventListener("DOMContentLoaded",function(){
       var list = [];
       snap.forEach(function (d) {
         var s = d.data(); s.id = d.id;
-        if (cats.indexOf(s.cat) > -1 && nearArea(req, s)) list.push(s);
+        if (cats.indexOf(s.cat) > -1 && nearArea(req, s) && shopVisible(s)) list.push(s);
       });
       list.sort(function (a, b) {
         var o = (b.isOpen !== false ? 1 : 0) - (a.isOpen !== false ? 1 : 0);
@@ -4481,14 +4692,17 @@ document.addEventListener("DOMContentLoaded",function(){
       if (my !== shSeq) return;
       myShop = s.exists ? Object.assign({ id: s.id }, s.data()) : null;
       refreshOwnerUI();
+      if (myShop) loadOwnerThreads().then(refreshOwnerUI);
     }).catch(function () {});
   }
 
   /* ---------- ربط الأحداث والتركيب ---------- */
   function wire() {
-    ["shx-bk1", "shx-bk2", "shx-bk3"].forEach(function (id) {
+    ["shx-bk1", "shx-bk2", "shx-bk3", "shx-bk4"].forEach(function (id) {
       var b = $s(id); if (b) b.onclick = function () { window.goBack(); };
     });
+    var mrf = $s("shx-mrf");
+    if (mrf) mrf.onclick = function () { loadOwnerThreads().then(function () { renderOwnerThreads(); refreshOwnerUI(); }); };
     $s("shx-q").oninput = renderCats;
     $s("shx-lq").oninput = renderList;
     $s("shx-reg").onclick = openShopRegister;
@@ -4612,6 +4826,7 @@ document.addEventListener("DOMContentLoaded",function(){
     if (window.AUTH && typeof window.AUTH.onAuthStateChanged === "function") {
       window.AUTH.onAuthStateChanged(loadMyShop);
     }
+    wrapComm();
     if (typeof window.buildLB === "function") window.buildLB();
     applyShopsT();
     window.SHX_API = {
@@ -4846,13 +5061,15 @@ document.addEventListener("DOMContentLoaded",function(){
       '<div style="flex:1;min-width:0"><div class="adm-n">' + H(s.name) + '</div><div class="adm-s" style="margin-top:2px">' + H(api ? api.catAr(s.cat) : s.cat) + "</div></div>" +
       '<div><span class="adm-t" style="background:' + (s.isOpen !== false ? "#E8F5E9;color:#2E7D32" : "#FFEBEE;color:#C62828") + '">' + (s.isOpen !== false ? "مفتوح" : "مغلق") + "</span></div></div>" +
       '<div class="adm-s">📍 ' + H([s.commune, s.city, s.country].filter(Boolean).join("، ")) + "<br>📞 " + H(s.phone) +
-      "<br>🚚 " + (s.delivery ? "التوصيل متوفر" : "بلا توصيل") + (s.hours ? " · 🕘 " + H(s.hours) : "") + " · 🖼️ " + ((s.gallery || []).length) + " · 📅 " + fmt(msOf(s.createdAt)) +
+      "<br>🚚 " + (s.delivery ? "التوصيل متوفر" : "بلا توصيل") + (s.hours ? " · 🕘 " + H(s.hours) : "") + " · 🖼️ " + ((s.gallery || []).length) + " · 🚨 " + H(s.reports || 0) + (suspended(s) ? " · ⛔ موقوف" : "") + " · 📅 " + fmt(msOf(s.createdAt)) +
       (s.bio ? "<br>📝 " + H(trunc(s.bio, 140)) : "") + "</div>" +
       '<div class="adm-acts">' +
       '<button class="adm-b1" data-a="view" data-k="s" data-id="' + id + '">👁️ عرض</button>' +
       '<button class="adm-b2" data-a="edit" data-k="s" data-id="' + id + '">✏️ تعديل</button>' +
       '<button class="adm-b5" data-a="msg" data-k="s" data-id="' + id + '">📩 راسله</button>' +
       '<button class="adm-b5" data-a="msgs" data-k="s" data-id="' + id + '">💬 رسائله</button>' +
+      (suspended(s) ? '<button class="adm-b3" data-a="unsusp" data-k="s" data-id="' + id + '">✅ رفع الإيقاف</button>' : '<button class="adm-b2" data-a="susp" data-k="s" data-id="' + id + '">⛔ إيقاف 5 أيام</button>') +
+      ((s.reports || 0) > 0 ? '<button class="adm-b1" data-a="reset" data-k="s" data-id="' + id + '">🧹 تصفير البلاغات</button>' : "") +
       '<button class="adm-b4" data-a="del" data-k="s" data-id="' + id + '">🗑️ حذف</button></div></div>';
   }
 
@@ -4918,7 +5135,7 @@ document.addEventListener("DOMContentLoaded",function(){
     else if (a === "edit") { if (shop) { if (window.SHX_API && findShop(id)) window.SHX_API.openShopEdit(findShop(id)); } else window.openEditProfileFromAdmin(id); }
     else if (a === "msg") { openThread([id, ADMIN_ID].sort().join("_")); }
     else if (a === "msgs") { filterId = id; setTab("messages"); }
-    else if (a === "susp") { if (!window.confirm("إيقاف هذا الحرفي 5 أيام؟")) return; var d = new Date(); d.setDate(d.getDate() + 5); ref.update({ suspUntil: d }).then(done).catch(fail); }
+    else if (a === "susp") { if (!window.confirm("إيقاف هذا الحساب 5 أيام؟")) return; var d = new Date(); d.setDate(d.getDate() + 5); ref.update({ suspUntil: d }).then(done).catch(fail); }
     else if (a === "unsusp") { ref.update({ suspUntil: window.firebase.firestore.FieldValue.delete(), reports: 0 }).then(done).catch(fail); }
     else if (a === "reset") { ref.update({ reports: 0 }).then(done).catch(fail); }
     else if (a === "del") { if (!window.confirm("حذف نهائي؟ (حساب الدخول يبقى في Authentication)")) return; ref.delete().then(done).catch(fail); }
