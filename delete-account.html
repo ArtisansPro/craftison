@@ -1,19 +1,238 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <title>حذف الحساب والبيانات - Craftison</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Craftison — حذف الحساب | Suppression du compte | Delete account</title>
+<meta name="robots" content="index,follow">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Tahoma,sans-serif;background:#F0F4F8;color:#1A1A2E;line-height:1.7}
+.wrap{max-width:720px;margin:0 auto;padding:16px}
+header{background:linear-gradient(135deg,#1565C0,#0D47A1);color:#fff;border-radius:16px;padding:18px;margin-bottom:14px}
+header h1{font-size:22px;font-weight:900}header h1 span{color:#FFD54F}
+header p{font-size:13px;opacity:.92;margin-top:4px}
+.langs{display:flex;gap:6px;margin-top:10px}
+.langs button{border:1.5px solid rgba(255,255,255,.5);background:transparent;color:#fff;border-radius:20px;padding:5px 14px;font-weight:800;cursor:pointer;font-size:13px}
+.langs button.on{background:#fff;color:#0D47A1}
+.card{background:#fff;border-radius:14px;padding:16px;margin-bottom:12px;box-shadow:0 2px 10px rgba(0,0,0,.07)}
+.card h2{font-size:16px;margin-bottom:8px;color:#0D47A1}
+.card ul{padding-inline-start:20px;font-size:14px}
+.card li{margin:3px 0}
+.warn{background:#FFF3E0;border:1px solid #FFE082;color:#E65100;border-radius:10px;padding:10px 12px;font-size:13px;margin:10px 0}
+label.fl{display:block;font-size:13px;font-weight:700;margin:10px 0 4px}
+input[type=email],input[type=password]{width:100%;border:1.5px solid #E3E8F0;border-radius:10px;padding:11px;font-size:15px;background:#FAFAFA;direction:ltr;text-align:left}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin:12px 0}
+.chk input{margin-top:5px;width:18px;height:18px}
+button.del{width:100%;border:none;border-radius:12px;padding:14px;font-size:15px;font-weight:900;color:#fff;background:linear-gradient(135deg,#C62828,#B71C1C);cursor:pointer}
+button.del:disabled{opacity:.55;cursor:not-allowed}
+.msg{border-radius:10px;padding:11px 12px;font-size:14px;margin-top:12px;display:none;white-space:pre-line}
+.msg.err{display:block;background:#FFEBEE;color:#C62828}
+.msg.ok{display:block;background:#E8F5E9;color:#1B5E20}
+.msg.info{display:block;background:#E3F2FD;color:#0D47A1}
+a{color:#1565C0;font-weight:700}
+footer{font-size:12px;color:#777;text-align:center;margin:14px 0 24px}
+</style>
 </head>
 <body>
-  <h1>طلب حذف الحساب والبيانات — Craftison</h1>
-  <p>يمكن لمستخدمي تطبيق <strong>Craftison</strong> (الحرفيين وأصحاب المحلات) طلب حذف حساباتهم والبيانات المرتبطة بها في أي وقت.</p>
-  <h2>كيفية إرسال طلب الحذف</h2>
-  <ol>
-    <li>أرسل رسالة إلى البريد الإلكتروني للدعم: <strong>nabis51413155@gmail.com</strong> (استبدله ببريدك الفعلي).</li>
-    <li>اكتب في الموضوع: <strong>طلب حذف حساب Craftison</strong>.</li>
-    <li>اذكر البريد الإلكتروني أو رقم الهاتف أو اسم المستخدم المرتبط بالحساب لتأكيد الهوية.</li>
-  </ol>
-  <h2>البيانات التي يتم حذفها أو الاحتفاظ بها</h2>
-  <p>عند تأكيد الطلب، يتم حذف بيانات الحساب وملف التعريف المرتبط به والبيانات غير الضرورية، بينما قد تُحفظ بعض السجلات التقنية أو القانونية المحدودة عند الضرورة.</p>
+<div class="wrap">
+<header>
+  <h1>Craft<span>ison</span></h1>
+  <p id="t-sub"></p>
+  <div class="langs"><button data-l="ar" class="on">العربية</button><button data-l="fr">Français</button><button data-l="en">English</button></div>
+</header>
+
+<div class="card" id="delete">
+  <h2 id="t-h-how"></h2>
+  <p id="t-how" style="font-size:14px"></p>
+  <ul id="t-steps"></ul>
+</div>
+
+<div class="card">
+  <h2 id="t-h-del"></h2>
+  <ul id="t-deleted"></ul>
+  <div class="warn" id="t-retain"></div>
+</div>
+
+<div class="card">
+  <h2 id="t-h-form"></h2>
+  <label class="fl" id="t-l-email"></label>
+  <input type="email" id="email" autocomplete="email" placeholder="name@example.com">
+  <label class="fl" id="t-l-pass"></label>
+  <input type="password" id="pass" autocomplete="current-password">
+  <label class="chk"><input type="checkbox" id="sure"><span id="t-sure"></span></label>
+  <button class="del" id="go"></button>
+  <div class="msg" id="msg"></div>
+</div>
+
+<div class="card">
+  <h2 id="t-h-mail"></h2>
+  <p id="t-mail" style="font-size:14px"></p>
+  <p style="margin-top:8px"><a id="mailto" href="#"></a></p>
+  <p id="t-visitor" style="font-size:13px;color:#555;margin-top:10px"></p>
+</div>
+
+<footer>Craftison · <span id="t-foot"></span></footer>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-auth-compat.js"></script>
+<script>
+var CONTACT = "nabis51413155@gmail.com";   // بريد استقبال الطلبات (غيّره إن أردت)
+var ADMIN_EMAIL = "nabis51413155@gmail.com";
+firebase.initializeApp({
+  apiKey: "AIzaSyCdDLq6GMRCLhYegXdb6d89SA6utQZWsMw",
+  authDomain: "crafoo-e5722.firebaseapp.com",
+  projectId: "crafoo-e5722",
+  storageBucket: "crafoo-e5722.firebasestorage.app",
+  messagingSenderId: "397054443206",
+  appId: "1:397054443206:web:cc1f30b9e3361c18cc61c7"
+});
+var DB = firebase.firestore(), AUTH = firebase.auth();
+
+/* ---- روتين حذف الحساب وبياناته (مشترك بين صفحة الويب وزر داخل التطبيق) ---- */
+function craftisonDeleteAccount(db, user, report) {
+  var uid = user.uid, out = { profile: 0, shop: 0, promos: 0, threads: 0, requests: 0, supports: 0, messages: 0, messagesDone: true };
+  function say(k) { if (report) { try { report(k); } catch (e) {} } }
+  function delQuery(q, key) {
+    return q.get().then(function (snap) {
+      var ps = [];
+      snap.forEach(function (d) { ps.push(d.ref.delete()); });
+      return Promise.all(ps).then(function () { out[key] += snap.size; });
+    });
+  }
+  function delDoc(col, key) {
+    var ref = db.collection(col).doc(uid);
+    return ref.get().then(function (s) { if (s.exists) { return ref.delete().then(function () { out[key] += 1; }); } });
+  }
+  return Promise.resolve()
+    .then(function () { say("profile"); return delDoc("workers", "profile"); })
+    .then(function () { say("shop"); return delDoc("shops", "shop"); })
+    .then(function () { say("promos"); return delQuery(db.collection("promos").where("shopId", "==", uid), "promos"); })
+    .then(function () { say("threads"); return delQuery(db.collection("shopThreads").where("shopId", "==", uid), "threads"); })
+    .then(function () { return delQuery(db.collection("shopThreads").where("clientId", "==", uid), "threads"); })
+    .then(function () { say("requests"); return delQuery(db.collection("requests").where("clientId", "==", uid), "requests"); })
+    .then(function () { say("supports"); return delQuery(db.collection("supports").where("userId", "==", uid), "supports"); })
+    .then(function () {
+      say("messages");
+      /* رسائل الدردشة التي كتبها المستخدم: محاولة حذف تلقائي، وإن تعذّر (فهرس/صلاحية) تبقى للحذف اليدوي */
+      return delQuery(db.collectionGroup("messages").where("senderId", "==", uid), "messages").catch(function () { out.messagesDone = false; });
+    })
+    .then(function () { say("account"); return user.delete(); })
+    .then(function () { return out; });
+}
+
+
+var L = {
+  ar: {
+    dir: "rtl", sub: "طلب حذف الحساب والبيانات المرتبطة به",
+    h_how: "كيف تطلب حذف حسابك؟",
+    how: "يمكنك حذف حسابك (حرفي أو صاحب محل) وكل بياناته بنفسك وفوراً، من هذه الصفحة أو من داخل التطبيق.",
+    steps: ["أدخل بريدك الإلكتروني وكلمة المرور المسجَّلين في التطبيق في النموذج أدناه.", "أكّد أنك تفهم أن الحذف نهائي.", "اضغط «حذف حسابي نهائياً». يتم الحذف فوراً.", "داخل التطبيق: سجّل الدخول ثم اضغط زر «🗑️ حذف حسابي» في الصفحة الرئيسية."],
+    h_del: "ما الذي يُحذف؟",
+    deleted: ["ملفك الشخصي: الاسم، الهاتف، البريد، المدينة، الصورة، الصور المرفقة، النبذة.", "محلك وكل بياناته وصوره (إن كنت صاحب محل).", "الإشعارات الترويجية التي أرسلها محلك.", "طلبات الخدمة التي أرسلتها، وبيانات الدعم والمحادثات المرتبطة بمحلك.", "رسائل المحادثة التي كتبتَها (تلقائياً إن أمكن، وإلا خلال 30 يوماً من طلبك بالبريد).", "حساب الدخول (البريد وكلمة المرور) في نظام المصادقة."],
+    retain: "الاحتفاظ بالبيانات: لا نحتفظ بأي بيانات شخصية بعد الحذف. قد تحتفظ شركة Google (مزوّد قاعدة البيانات Firebase) بنسخ احتياطية تقنية مؤقتة ثم تمحوها نهائياً وفق سياستها، ولا نستعمل هذه النسخ لأي غرض.",
+    h_form: "حذف حسابي الآن", l_email: "البريد الإلكتروني", l_pass: "كلمة المرور",
+    sure: "أفهم أن حذف الحساب وبياناته نهائي ولا يمكن التراجع عنه.",
+    go: "🗑️ حذف حسابي نهائياً", working: "جارٍ الحذف… لا تغلق الصفحة",
+    h_mail: "لا تستطيع تسجيل الدخول؟", mail: "أرسل لنا طلب الحذف بالبريد من العنوان المسجَّل به، وسنحذف حسابك وبياناته خلال 30 يوماً كحد أقصى.",
+    mailto: "✉️ أرسل طلب الحذف بالبريد", mailsub: "طلب حذف حساب Craftison", mailbody: "أطلب حذف حسابي وكل بياناتي في تطبيق Craftison.\nالبريد المسجَّل: ",
+    visitor: "إن استعملتَ التطبيق دون إنشاء حساب فنحن لا نحتفظ إلا بمعرّف مجهول عشوائي وبلدك؛ يمكنك طلب حذفه بالبريد أيضاً.",
+    foot: "حذف الحساب والبيانات",
+    e_fill: "أدخل البريد وكلمة المرور.", e_sure: "يجب تأكيد أنك تفهم أن الحذف نهائي.", e_cred: "البريد أو كلمة المرور غير صحيحين.",
+    e_admin: "حساب المدير لا يُحذف من هذه الصفحة.", e_net: "تعذّر الاتصال بالإنترنت. حاول مجدداً.", e_other: "حدث خطأ تقني. أرسل طلبك بالبريد أدناه وسنتولى الحذف.",
+    ok: "✅ تم حذف حسابك وبياناته نهائياً.", ok_sum: "ما حُذف: ", ok_msgs: "\nملاحظة: بعض رسائل المحادثة لم يمكن حذفها تلقائياً وسنحذفها خلال 30 يوماً."
+  },
+  fr: {
+    dir: "ltr", sub: "Demande de suppression du compte et des données associées",
+    h_how: "Comment demander la suppression ?",
+    how: "Vous pouvez supprimer vous-même et immédiatement votre compte (artisan ou propriétaire de magasin) et toutes ses données, depuis cette page ou depuis l'application.",
+    steps: ["Saisissez l'e-mail et le mot de passe de votre compte dans le formulaire ci-dessous.", "Confirmez que vous comprenez que la suppression est définitive.", "Cliquez sur « Supprimer définitivement mon compte ». La suppression est immédiate.", "Dans l'application : connectez-vous puis touchez « 🗑️ Supprimer mon compte » sur l'écran d'accueil."],
+    h_del: "Qu'est-ce qui est supprimé ?",
+    deleted: ["Votre profil : nom, téléphone, e-mail, ville, photo, galerie et description.", "Votre magasin, ses données et ses photos (si vous êtes propriétaire).", "Les promotions envoyées par votre magasin.", "Les demandes de service envoyées, les soutiens et l'index des conversations liées à votre magasin.", "Les messages de conversation que vous avez écrits (automatiquement si possible, sinon sous 30 jours sur demande par e-mail).", "Votre compte de connexion (e-mail et mot de passe) dans le service d'authentification."],
+    retain: "Conservation : nous ne conservons aucune donnée personnelle après la suppression. Google (fournisseur Firebase) peut garder des sauvegardes techniques temporaires avant de les effacer définitivement selon sa politique ; nous ne les utilisons à aucune fin.",
+    h_form: "Supprimer mon compte maintenant", l_email: "Adresse e-mail", l_pass: "Mot de passe",
+    sure: "Je comprends que la suppression du compte et des données est définitive et irréversible.",
+    go: "🗑️ Supprimer définitivement mon compte", working: "Suppression en cours… ne fermez pas la page",
+    h_mail: "Vous ne pouvez pas vous connecter ?", mail: "Envoyez-nous votre demande par e-mail depuis l'adresse du compte ; nous supprimerons le compte et ses données sous 30 jours maximum.",
+    mailto: "✉️ Envoyer la demande par e-mail", mailsub: "Demande de suppression de compte Craftison", mailbody: "Je demande la suppression de mon compte et de toutes mes données sur Craftison.\nE-mail du compte : ",
+    visitor: "Si vous avez utilisé l'application sans créer de compte, nous ne gardons qu'un identifiant anonyme aléatoire et votre pays ; vous pouvez aussi en demander la suppression par e-mail.",
+    foot: "Suppression du compte et des données",
+    e_fill: "Saisissez l'e-mail et le mot de passe.", e_sure: "Vous devez confirmer que la suppression est définitive.", e_cred: "E-mail ou mot de passe incorrect.",
+    e_admin: "Le compte administrateur ne peut pas être supprimé depuis cette page.", e_net: "Connexion impossible. Réessayez.", e_other: "Erreur technique. Envoyez votre demande par e-mail ci-dessous et nous nous en chargeons.",
+    ok: "✅ Votre compte et ses données ont été supprimés définitivement.", ok_sum: "Supprimé : ", ok_msgs: "\nNote : certains messages de conversation n'ont pas pu être supprimés automatiquement ; nous les supprimerons sous 30 jours."
+  },
+  en: {
+    dir: "ltr", sub: "Request deletion of your account and associated data",
+    h_how: "How do I request deletion?",
+    how: "You can delete your account (craftsman or shop owner) and all of its data yourself, immediately, from this page or from inside the app.",
+    steps: ["Enter the e-mail and password of your account in the form below.", "Confirm that you understand deletion is permanent.", "Press “Permanently delete my account”. Deletion is immediate.", "Inside the app: sign in, then tap “🗑️ Delete my account” on the home screen."],
+    h_del: "What is deleted?",
+    deleted: ["Your profile: name, phone, e-mail, city, photo, gallery and description.", "Your shop, its data and photos (if you are a shop owner).", "Promotions sent by your shop.", "Service requests you sent, support votes and the conversation index linked to your shop.", "Chat messages you wrote (automatically when possible, otherwise within 30 days on e-mail request).", "Your sign-in account (e-mail and password) in the authentication service."],
+    retain: "Retention: we keep no personal data after deletion. Google (the Firebase provider) may keep temporary technical backups before erasing them permanently under its own policy; we never use them for any purpose.",
+    h_form: "Delete my account now", l_email: "E-mail address", l_pass: "Password",
+    sure: "I understand that deleting the account and its data is permanent and cannot be undone.",
+    go: "🗑️ Permanently delete my account", working: "Deleting… do not close this page",
+    h_mail: "Can't sign in?", mail: "E-mail us your request from the address of the account; we will delete the account and its data within 30 days at most.",
+    mailto: "✉️ Send the deletion request by e-mail", mailsub: "Craftison account deletion request", mailbody: "I request deletion of my account and all my data on Craftison.\nAccount e-mail: ",
+    visitor: "If you used the app without creating an account, we only keep a random anonymous identifier and your country; you can also request its deletion by e-mail.",
+    foot: "Account and data deletion",
+    e_fill: "Enter the e-mail and password.", e_sure: "You must confirm that deletion is permanent.", e_cred: "Incorrect e-mail or password.",
+    e_admin: "The administrator account cannot be deleted from this page.", e_net: "Cannot connect. Please try again.", e_other: "Technical error. Send your request by e-mail below and we will handle it.",
+    ok: "✅ Your account and its data have been permanently deleted.", ok_sum: "Deleted: ", ok_msgs: "\nNote: some chat messages could not be deleted automatically; we will delete them within 30 days."
+  }
+};
+var lang = "ar";
+function $(id) { return document.getElementById(id); }
+function fillList(id, arr) { $(id).innerHTML = arr.map(function (x) { return "<li></li>"; }).join(""); var li = $(id).children; arr.forEach(function (x, i) { li[i].textContent = x; }); }
+function setLang(l) {
+  lang = l; var T = L[l];
+  document.documentElement.lang = l; document.documentElement.dir = T.dir;
+  document.querySelectorAll(".langs button").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-l") === l); });
+  $("t-sub").textContent = T.sub; $("t-h-how").textContent = T.h_how; $("t-how").textContent = T.how; fillList("t-steps", T.steps);
+  $("t-h-del").textContent = T.h_del; fillList("t-deleted", T.deleted); $("t-retain").textContent = T.retain;
+  $("t-h-form").textContent = T.h_form; $("t-l-email").textContent = T.l_email; $("t-l-pass").textContent = T.l_pass; $("t-sure").textContent = T.sure;
+  $("go").textContent = T.go; $("t-h-mail").textContent = T.h_mail; $("t-mail").textContent = T.mail; $("mailto").textContent = T.mailto;
+  $("t-visitor").textContent = T.visitor; $("t-foot").textContent = T.foot;
+  refreshMailto();
+}
+function refreshMailto() {
+  var T = L[lang];
+  $("mailto").href = "mailto:" + CONTACT + "?subject=" + encodeURIComponent(T.mailsub) + "&body=" + encodeURIComponent(T.mailbody + ($("email").value || ""));
+}
+function show(kind, text) { var m = $("msg"); m.className = "msg " + kind; m.textContent = text; }
+
+$("email").oninput = refreshMailto;
+document.querySelectorAll(".langs button").forEach(function (b) { b.onclick = function () { setLang(b.getAttribute("data-l")); }; });
+
+$("go").onclick = function () {
+  var T = L[lang], email = $("email").value.trim(), pass = $("pass").value;
+  if (!email || !pass) { show("err", T.e_fill); return; }
+  if (!$("sure").checked) { show("err", T.e_sure); return; }
+  if (email.toLowerCase() === ADMIN_EMAIL.toLowerCase()) { show("err", T.e_admin); return; }
+  $("go").disabled = true; show("info", T.working);
+  AUTH.signInWithEmailAndPassword(email, pass).then(function (cred) {
+    return craftisonDeleteAccount(DB, cred.user, function () {});
+  }).then(function (out) {
+    var parts = [];
+    if (out.profile) parts.push("profile");
+    if (out.shop) parts.push("shop");
+    if (out.promos) parts.push("promos ×" + out.promos);
+    if (out.requests) parts.push("requests ×" + out.requests);
+    if (out.supports) parts.push("supports ×" + out.supports);
+    if (out.messages) parts.push("messages ×" + out.messages);
+    show("ok", T.ok + (parts.length ? "\n" + T.ok_sum + parts.join(", ") : "") + (out.messagesDone ? "" : T.ok_msgs));
+    $("pass").value = "";
+  }).catch(function (e) {
+    var c = e && e.code ? String(e.code) : "";
+    var msg = (c === "auth/wrong-password" || c === "auth/user-not-found" || c === "auth/invalid-credential" || c === "auth/invalid-login-credentials" || c === "auth/invalid-email") ? T.e_cred
+      : (c === "auth/network-request-failed" ? T.e_net : T.e_other);
+    show("err", msg);
+    $("go").disabled = false;
+  });
+};
+setLang("ar");
+</script>
 </body>
 </html>
